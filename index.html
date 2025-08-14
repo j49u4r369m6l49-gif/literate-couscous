@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تتبّع الروتين الرياضي</title>
+  <!-- خط عربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <h1>تتبّع الروتين الرياضي (الجيم)</h1>
+      <div class="header-actions">
+        <span id="goalBadge" class="badge">الهدف: —</span>
+        <button id="themeToggle" class="icon-btn" title="تبديل الثيم">🌓</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="profile">الملف الشخصي</button>
+      <button class="tab-btn" data-tab="plan">الخطة الأسبوعية</button>
+      <button class="tab-btn" data-tab="progress">التقدّم</button>
+      <button class="tab-btn" data-tab="library">مكتبة التمارين</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- الملف الشخصي -->
+    <section id="profile" class="tab-section active">
+      <div class="layout">
+        <div class="col">
+          <div class="card">
+            <h2>بياناتك وأهدافك</h2>
+
+            <div class="grid three">
+              <div>
+                <label for="pfSex">الجنس:</label>
+                <select id="pfSex">
+                  <option value="male">ذكر</option>
+                  <option value="female">أنثى</option>
+                </select>
+              </div>
+              <div>
+                <label for="pfAge">العمر (سنة):</label>
+                <input id="pfAge" type="number" min="10" max="100" value="25" />
+              </div>
+              <div>
+                <label for="pfHeight">الطول (سم):</label>
+                <input id="pfHeight" type="number" min="120" max="230" value="175" />
+              </div>
+            </div>
+
+            <div class="grid three">
+              <div>
+                <label for="pfWeight">الوزن (كغ):</label>
+                <input id="pfWeight" type="number" min="30" max="250" step="0.1" value="75" />
+              </div>
+              <div>
+                <label for="pfActivity">النشاط:</label>
+                <select id="pfActivity">
+                  <option value="1.2">خامل (1.2)</option>
+                  <option value="1.375">خفيف (1.375)</option>
+                  <option value="1.55" selected>متوسط (1.55)</option>
+                  <option value="1.725">عالٍ (1.725)</option>
+                  <option value="1.9">عالٍ جدًا (1.9)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pfGoal">الهدف:</label>
+                <select id="pfGoal">
+                  <option value="bulk">تضخيم</option>
+                  <option value="cut">تنشيف</option>
+                  <option value="fatloss" selected>حرق دهون</option>
+                  <option value="fitness">لياقة عامة</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid two">
+              <div>
+                <label for="pfDays">أيام التمرين بالأسبوع:</label>
+                <input id="pfDays" type="number" min="2" max="7" value="4" />
+              </div>
+              <div>
+                <label for="pfRestDay">يوم الراحة الرئيسي:</label>
+                <select id="pfRestDay"></select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="calcBtn" class="primary">تحديث المؤشرات</button>
+              <button id="suggestPlanBtn" class="accent">اقترح خطة تلقائيًا</button>
+            </div>
+          </div>
+
+          <div class="card subtle">
+            <h3>قوالب سريعة للخطة</h3>
+            <div class="chip-row">
+              <button class="chip" data-template="fullbody3">فل بدي 3 أيام</button>
+              <button class="chip" data-template="upperLower4">Upper/Lower (4)</button>
+              <button class="chip" data-template="ppl6">Push/Pull/Legs (5-6)</button>
+              <button class="chip" data-template="phul4">PHUL (4)</button>
+              <button class="chip" data-template="cut4">تنشيف 4 أيام + كارديو</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col side">
+          <div class="card highlight">
+            <h2>مؤشراتك</h2>
+            <ul class="list stats">
+              <li><strong>BMI</strong><span id="statBMI">—</span></li>
+              <li><strong>الصيانة (حرارية)</strong><span id="statTDEE">—</span></li>
+              <li><strong>المستهدف (س.حرارية)</strong><span id="statTargetCal">—</span></li>
+              <li><strong>بروتين</strong><span id="statProtein">—</span></li>
+              <li><strong>دهون</strong><span id="statFat">—</span></li>
+              <li><strong>كربوهيدرات</strong><span id="statCarb">—</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>الثيم والمظهر</h3>
+            <div class="grid two">
+              <div>
+                <label for="themeSelect">الثيم:</label>
+                <select id="themeSelect">
+                  <option value="dark" selected>داكن</option>
+                  <option value="light">فاتح</option>
+                  <option value="auto">تلقائي</option>
+                </select>
+              </div>
+              <div>
+                <label>لون الهدف (Accent)</label>
+                <div class="accent-row">
+                  <button class="accent-dot" data-ac="bulk" title="تضخيم"></button>
+                  <button class="accent-dot" data-ac="cut" title="تنشيف"></button>
+                  <button class="accent-dot" data-ac="fatloss" title="حرق دهون"></button>
+                  <button class="accent-dot" data-ac="fitness" title="لياقة"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card subtle">
+            <h3>نسخ احتياطي</h3>
+            <div class="actions">
+              <button id="exportBtn">تصدير (JSON)</button>
+              <label class="import-label">استيراد
+                <input type="file" id="importInput" accept="application/json" />
+              </label>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- الخطة الأسبوعية -->
+    <section id="plan" class="tab-section">
+      <div class="card">
+        <h2>نظرة أسبوعية</h2>
+        <div id="weekOverview" class="week-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>إدارة يوم التمرين</h2>
+        <div class="grid two">
+          <div>
+            <label for="daySelect">اليوم:</label>
+            <select id="daySelect"></select>
+          </div>
+          <div class="rest-toggle">
+            <input type="checkbox" id="dayRestToggle" />
+            <label for="dayRestToggle">هذا اليوم راحة</label>
+          </div>
+        </div>
+
+        <div id="dayPlanBox" class="plan-box">
+          <h3>تمارين هذا اليوم</h3>
+          <ul id="dayExercises" class="list"></ul>
+          <p class="muted" id="noExercisesMsg">لا يوجد تمارين بعد لهذا اليوم.</p>
+        </div>
+
+        <fieldset id="addExerciseFieldset">
+          <legend>إضافة تمرين لليوم</legend>
+
+          <div class="grid three">
+            <div>
+              <label for="muscleSelect">العضلة:</label>
+              <select id="muscleSelect"></select>
+            </div>
+
+            <div>
+              <label for="exerciseSelect">التمرين:</label>
+              <select id="exerciseSelect"></select>
+            </div>
+
+            <div>
+              <label for="typeSelect">النوع:</label>
+              <select id="typeSelect">
+                <option value="قوة">قوة</option>
+                <option value="تحمل">تحمّل</option>
+                <option value="هيبرتروفي">هايبرتروفي</option>
+                <option value="كارديو">كارديو</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid four">
+            <div>
+              <label for="setsInput">المجموعات:</label>
+              <input id="setsInput" type="number" min="1" max="10" value="4" />
+            </div>
+            <div>
+              <label for="repsInput">التكرارات:</label>
+              <input id="repsInput" type="number" min="1" max="50" value="10" />
+            </div>
+            <div>
+              <label for="weightInput">الوزن (كغ):</label>
+              <input id="weightInput" type="number" min="0" step="0.5" value="0" />
+            </div>
+            <div>
+              <label for="restSecInput">راحة بين المجموعات (ث):</label>
+              <input id="restSecInput" type="number" min="0" max="600" value="90" />
+            </div>
+          </div>
+
+          <button id="addExerciseBtn" class="primary">إضافة للجدول</button>
+        </fieldset>
+
+        <div class="actions">
+          <button id="savePlanBtn" class="primary">حفظ الخطة</button>
+          <button id="printPlanBtn">طباعة الخطة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- التقدّم -->
+    <section id="progress" class="tab-section">
+      <div class="card">
+        <h2>سجل التمارين</h2>
+
+        <div class="grid three">
+          <div>
+            <label for="logDate">التاريخ:</label>
+            <input id="logDate" type="date" />
+          </div>
+          <div>
+            <label for="logExercise">التمرين:</label>
+            <select id="logExercise"></select>
+          </div>
+          <div>
+            <label for="logMuscle">العضلة:</label>
+            <select id="logMuscle"></select>
+          </div>
+        </div>
+
+        <div class="grid four">
+          <div>
+            <label for="logSets">المجموعات:</label>
+            <input id="logSets" type="number" min="1" value="4" />
+          </div>
+          <div>
+            <label for="logReps">التكرارات:</label>
+            <input id="logReps" type="number" min="1" value="10" />
+          </div>
+          <div>
+            <label for="logWeight">الوزن (كغ):</label>
+            <input id="logWeight" type="number" min="0" step="0.5" value="0" />
+          </div>
+          <div>
+            <label for="logNotes">ملاحظات:</label>
+            <input id="logNotes" type="text" placeholder="إحساس التمرين، صعوبة..." />
+          </div>
+        </div>
+
+        <button id="addLogBtn" class="primary">إضافة للسجل</button>
+
+        <h3>السجل</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>التمرين</th>
+                <th>العضلة</th>
+                <th>مجموعات×تكرارات</th>
+                <th>الوزن</th>
+                <th>ملاحظات</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card subtle">
+          <h3>رسم بياني — تمرين</h3>
+          <div class="grid two">
+            <div>
+              <label for="chartExercise">اختر تمرين:</label>
+              <select id="chartExercise"></select>
+            </div>
+            <div>
+              <label for="chartMetric">المقياس:</label>
+              <select id="chartMetric">
+                <option value="weight">وزن (كغ)</option>
+                <option value="volume">الحجم (مجموعات × تكرارات × وزن)</option>
+              </select>
+            </div>
+          </div>
+          <canvas id="exerciseChart" width="600" height="300"></canvas>
+        </div>
+
+        <div class="card subtle">
+          <h3>قياسات الجسم</h3>
+          <div class="grid three">
+            <div>
+              <label for="bwDate">التاريخ:</label>
+              <input id="bwDate" type="date" />
+            </div>
+            <div>
+              <label for="bwValue">الوزن (كغ):</label>
+              <input id="bwValue" type="number" min="0" step="0.1" />
+            </div>
+            <div style="align-self:end">
+              <button id="addBwBtn" class="primary">إضافة</button>
+            </div>
+          </div>
+          <ul id="bwList" class="list"></ul>
+          <canvas id="bwChart" width="600" height="250"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- مكتبة التمارين -->
+    <section id="library" class="tab-section">
+      <div class="card">
+        <h2>مكتبة التمارين</h2>
+
+        <div class="grid three">
+          <div>
+            <label for="libSearch">بحث:</label>
+            <input id="libSearch" type="search" placeholder="اسم التمرين..." />
+          </div>
+          <div>
+            <label for="libMuscleFilter">تصفية بالعضلة:</label>
+            <select id="libMuscleFilter"></select>
+          </div>
+          <div>
+            <label for="libTypeFilter">تصفية بالنوع:</label>
+            <select id="libTypeFilter">
+              <option value="">الكل</option>
+              <option value="قوة">قوة</option>
+              <option value="تحمل">تحمّل</option>
+              <option value="هيبرتروفي">هايبرتروفي</option>
+              <option value="كارديو">كارديو</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="exerciseLibrary" class="list cards"></ul>
+
+        <fieldset>
+          <legend>إضافة تمرين مخصص</legend>
+          <div class="grid three">
+            <div>
+              <label for="newExName">الاسم:</label>
+              <input id="newExName" type="text" placeholder="مثال: ضغط دمبل مائل" />
+            </div>
+            <div>
+              <label for="newExMuscle">العضلة:</label>
+              <select id="newExMuscle"></select>
+            </div>
+            <div>
+              <label for="newExType">النوع:</label>
+              <select id="newExType">
+                <option value="قوة">قوة</option>
+                <option value="تحمل">تحمّل</option>
+                <option value="هيبرتروفي">هايبرتروفي</option>
+                <option value="كارديو">كارديو</option>
+              </select>
+            </div>
+          </div>
+          <button id="addCustomExBtn" class="primary">إضافة للمكتبة</button>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>يُحفظ كل شيء محليًا على جهازك. يمكنك التصدير/الاستيراد كنسخة احتياطية.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
